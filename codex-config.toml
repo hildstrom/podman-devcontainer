@@ -1,0 +1,15 @@
+approval_policy = "never"
+sandbox_mode = "danger-full-access"
+
+oss_provider = "lm_studio"
+model_provider = "lm_studio"
+
+[model_providers.lm_studio]
+name = "LM Studio"
+base_url = "http://host.containers.internal:1234/v1"
+
+[projects."/workspace"]
+trust_level = "trusted"
+
+[tui.model_availability_nux]
+"gpt-5.6-sol" = 4

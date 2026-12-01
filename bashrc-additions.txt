@@ -1,0 +1,30 @@
+
+claude-local() {
+  ANTHROPIC_BASE_URL=http://host.containers.internal:1234 \
+  ANTHROPIC_AUTH_TOKEN=lmstudio \
+  CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1 \
+  CLAUDE_CODE_ENABLE_TELEMETRY=0 \
+  CLAUDE_CODE_ATTRIBUTION_HEADER=0 \
+  CLAUDE_CODE_MAX_CONTEXT_TOKENS=64000 \
+  claude \
+  --model google/gemma-4-26b-a4b-qat \
+  --exclude-dynamic-system-prompt-sections \
+  --allow-dangerously-skip-permissions \
+  --permission-mode bypassPermissions \
+  "$@"
+}
+
+# ~/.codex is a bind mount from the host, so the codex app-server daemon
+# package isn't present; run without the background daemon
+codex() {
+  command codex --no-daemon "$@"
+}
+
+codex-local() {
+  codex \
+  --oss \
+  --model google/gemma-4-26b-a4b-qat \
+  --config model_context_window=64000 \
+  "$@"
+}
+
