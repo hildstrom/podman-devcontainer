@@ -1,12 +1,13 @@
 approval_policy = "never"
 sandbox_mode = "danger-full-access"
 
-oss_provider = "lm_studio"
-model_provider = "lm_studio"
+oss_provider = "omlx"
+model_provider = "omlx"
 
-[model_providers.lm_studio]
-name = "LM Studio"
-base_url = "http://host.containers.internal:1234/v1"
+[model_providers.omlx]
+name = "oMLX"
+base_url = "http://host.containers.internal:8000/v1"
+env_key = "OMLX_API_KEY"
 
 [projects."/workspace"]
 trust_level = "trusted"

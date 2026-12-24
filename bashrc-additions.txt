@@ -1,16 +1,25 @@
 
+# some models that run nicely with 128GB RAM
+#  --model NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp \
+#  --model Qwen3.8-Flash-Next-oQ4e-mtp \
+#  --model Qwen3-Coder-Next-MLX-4bit \
+
+# claude efforts: low, medium, high, xhigh, max
+
 claude-local() {
-  ANTHROPIC_BASE_URL=http://host.containers.internal:1234 \
-  ANTHROPIC_AUTH_TOKEN=lmstudio \
+  ANTHROPIC_BASE_URL=http://host.containers.internal:8000 \
+  ANTHROPIC_AUTH_TOKEN=omlx \
   CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1 \
   CLAUDE_CODE_ENABLE_TELEMETRY=0 \
   CLAUDE_CODE_ATTRIBUTION_HEADER=0 \
-  CLAUDE_CODE_MAX_CONTEXT_TOKENS=64000 \
+  CLAUDE_CODE_MAX_CONTEXT_TOKENS=250000 \
   claude \
-  --model google/gemma-4-26b-a4b-qat \
+  --model NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp \
+  --effort low \
   --exclude-dynamic-system-prompt-sections \
   --allow-dangerously-skip-permissions \
   --permission-mode bypassPermissions \
+  --disallowedTools Agent \
   "$@"
 }
 
@@ -20,11 +29,16 @@ codex() {
   command codex --no-daemon "$@"
 }
 
+# codex model_reasoning_efforts: none/low, medium, high, xhigh/max/ultra
+
 codex-local() {
+  OMLX_API_KEY=omlx \
   codex \
   --oss \
-  --model google/gemma-4-26b-a4b-qat \
-  --config model_context_window=64000 \
+  --model NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp \
+  --config model_reasoning_effort='"low"' \
+  --config model_context_window=250000 \
+  --config agents.enabled=false \
   "$@"
 }
 
